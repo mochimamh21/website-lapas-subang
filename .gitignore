@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+*.zip
+
+# Local dev database & logs
+database/lapas.sqlite
+server.log
+*.log
+
+# Uploaded user content (keep folder structure via .gitkeep, not the files)
+uploads/*
+!uploads/.htaccess
+!uploads/*/
+uploads/*/*
+!uploads/*/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

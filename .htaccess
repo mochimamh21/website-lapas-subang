@@ -1,0 +1,87 @@
+# =====================================================================
+# Lapas Kelas IIA Subang — Konfigurasi Apache (Hostinger / LiteSpeed)
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Halaman default
+# ---------------------------------------------------------------------
+DirectoryIndex index.php index.html
+
+# ---------------------------------------------------------------------
+# Blokir akses langsung ke folder sensitif
+# ---------------------------------------------------------------------
+RedirectMatch 404 ^/config/.*$
+RedirectMatch 404 ^/database/.*$
+RedirectMatch 404 ^/includes/.*$
+
+<FilesMatch "^(config|database|auth|functions|queries|qr)\.php$">
+    Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------------------
+# Blokir file tersembunyi & backup
+# ---------------------------------------------------------------------
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|log|md|json|lock|ini|bak|old|dist)$">
+    Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------------------
+# Proteksi folder upload dari eksekusi PHP
+# (pakai RewriteRule — <Directory> tidak diizinkan di .htaccess)
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.(php|phtml|php3|php4|php5|phar|pl|py|cgi|sh)$ - [F,L,NC]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Header keamanan
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header unset X-Powered-By
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Kompresi
+# ---------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Cache aset statis
+# ---------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Halaman error
+# ---------------------------------------------------------------------
+ErrorDocument 404 /404.php
+
+# ---------------------------------------------------------------------
+# Paksa HTTPS (aktifkan setelah SSL terpasang di hPanel)
+# ---------------------------------------------------------------------
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

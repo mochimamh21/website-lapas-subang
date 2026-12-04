@@ -1,0 +1,20 @@
+{
+  "name": "lapas-subang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website resmi Lapas Kelas IIA Subang - PHP native + MySQL",
+  "type": "commonjs",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "bcryptjs": "^3.0.3",
+    "jsdom": "^31.0.0",
+    "php-parser": "^3.7.0",
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

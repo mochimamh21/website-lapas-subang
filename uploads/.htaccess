@@ -1,0 +1,17 @@
+# Nonaktifkan eksekusi PHP di folder upload (Hostinger/LiteSpeed)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule \.(php|phtml|php3|php4|php5|phar|pl|py|cgi|sh)$ - [F,L,NC]
+</IfModule>
+
+# Hanya izinkan berkas statis
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar|pl|py|cgi|sh|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+Options -ExecCGI -Indexes
+AddType text/plain .php .phtml .php3 .php4 .php5 .phar

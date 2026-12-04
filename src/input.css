@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-on-surface antialiased;
+    overscroll-behavior: none;
+  }
+
+  /* Tabular figures untuk NIK, nomor register, token, dan tabel verifikasi */
+  .tabular,
+  table,
+  .font-numeric {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-margin-mobile md:px-margin;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 text-label-lg font-label-lg transition-colors duration-150 disabled:pointer-events-none disabled:bg-slate-200 disabled:text-slate-400;
+  }
+
+  .btn-md {
+    @apply h-11;
+  }
+
+  .btn-lg {
+    @apply h-12;
+  }
+
+  .btn-primary {
+    @apply bg-primary-container text-on-primary hover:bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply border-[1.5px] border-primary-container bg-white text-primary-container hover:bg-slate-50;
+  }
+
+  .btn-gold {
+    @apply bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed;
+  }
+
+  .btn-ghost {
+    @apply text-slate-500 hover:bg-slate-100 hover:text-slate-700;
+  }
+
+  .btn-danger {
+    @apply bg-error text-on-error hover:bg-[#931313];
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-label-lg font-label-lg text-on-surface;
+  }
+
+  .field-input {
+    @apply h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-body-md text-primary-container placeholder:text-slate-400 focus:border-primary-container focus:outline-none focus:ring-[3px] focus:ring-primary-container/15;
+  }
+
+  .field-textarea {
+    @apply min-h-[120px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-body-md text-primary-container placeholder:text-slate-400 focus:border-primary-container focus:outline-none focus:ring-[3px] focus:ring-primary-container/15;
+  }
+
+  .field-hint {
+    @apply mt-1 text-body-sm text-slate-500;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-surface-container-lowest shadow-card;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide;
+  }
+
+  .badge-success {
+    @apply bg-success-container text-on-success-container;
+  }
+
+  .badge-warning {
+    @apply bg-warning-container text-on-warning-container;
+  }
+
+  .badge-danger {
+    @apply bg-danger-container text-on-danger-container;
+  }
+
+  .badge-gold {
+    @apply border border-gold bg-[#fef9c3] text-[#854d0e];
+  }
+
+  .badge-neutral {
+    @apply bg-slate-100 text-slate-600;
+  }
+
+  .admin-link {
+    @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-label-lg font-label-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-primary-container;
+  }
+
+  .admin-link-active {
+    @apply bg-primary-container text-on-primary hover:bg-primary-container hover:text-on-primary;
+  }
+
+  .table-admin {
+    @apply w-full border-collapse text-left text-body-md;
+  }
+
+  .table-admin thead th {
+    @apply border-b border-slate-200 bg-slate-50 px-4 py-3 text-label-md font-label-md uppercase tracking-wider text-slate-500;
+  }
+
+  .table-admin tbody td {
+    @apply border-b border-slate-100 px-4 py-3 align-middle text-slate-700;
+  }
+
+  .table-admin tbody tr:hover {
+    @apply bg-slate-50/70;
+  }
+
+  .prose-article {
+    @apply text-body-lg leading-relaxed text-slate-700;
+  }
+
+  .prose-article p {
+    @apply mb-4;
+  }
+
+  .prose-article h2 {
+    @apply mb-3 mt-6 text-headline-sm font-headline-sm text-on-surface;
+  }
+
+  .prose-article h3 {
+    @apply mb-2 mt-5 text-title-lg font-title-lg text-on-surface;
+  }
+
+  .prose-article ul {
+    @apply mb-4 list-disc space-y-1.5 pl-6;
+  }
+
+  .prose-article ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-6;
+  }
+}
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+  }
+
+  .hero-grid-pattern {
+    background-image: radial-gradient(#fed65b 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .print-ticket {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
