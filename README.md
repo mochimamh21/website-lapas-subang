@@ -38,6 +38,15 @@ Then open `http://127.0.0.1:8000`. Default admin login: `admin` / `Admin#2025` (
 
 For production deployment (Hostinger shared hosting) and the full module-by-module documentation, see the Indonesian section below.
 
+### Screenshots
+
+| | |
+|---|---|
+| **Homepage** | **Institution profile** |
+| ![Homepage](docs/screenshots/01-beranda.png) | ![Profil](docs/screenshots/02-profil.png) |
+| **Photo/video gallery** | **Admin dashboard** |
+| ![Galeri](docs/screenshots/03-galeri.png) | ![Admin dashboard](docs/screenshots/06-admin-dashboard.png) |
+
 ---
 
 # Website Resmi Lapas Kelas IIA Subang
