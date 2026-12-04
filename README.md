@@ -1,3 +1,45 @@
+# Lapas Kelas IIA Subang — Official Website & CMS
+
+> **Note:** This is a real-world government institution website (an Indonesian correctional facility) built from scratch in native PHP + MySQL. The live content is in Indonesian (the target audience is the Indonesian public), but this summary is in English for international reviewers. For full technical documentation, see **[🇮🇩 Dokumentasi Lengkap (Bahasa Indonesia)](#1-persyaratan-server)** below.
+
+A full-stack public institution website with a custom-built CMS — no framework, no page builder. Handles public-facing content, a digital visit-ticketing system with QR codes, a complaint/whistleblowing channel, and a full admin back office, deployed to standard shared hosting (Hostinger).
+
+### Key features
+
+- **Public site** — homepage, institution profile (officials, history, org chart), news/announcements with categories, photo/video/Instagram gallery, products made by inmates (SAE program), visit registration, complaint form (WBS/SP4N-LAPOR style), reintegration program tracker (parole/assimilation applications).
+- **Digital visit ticketing** — visitors register online, get a QR-coded ticket, staff scan it on arrival to verify against the database (built on the `phpqrcode` library).
+- **Custom CMS / admin panel** — role-based access control (admin/operator/PR staff, per-module permissions), news & gallery management with bulk actions, officials & org structure editor, site settings, letter template downloads, activity log.
+- **Image pipeline** — uploads are automatically resized, compressed and converted to WebP, with auto-generated thumbnails (no external service, pure PHP GD).
+- **Gallery flexibility** — supports native photo uploads, YouTube videos (any link format — `watch?v=`, `youtu.be/`, `shorts/` — is auto-converted to a proper embed URL), and Instagram post embeds, with URL validation on save.
+- **Security basics covered**: CSRF tokens on every form, login rate-limiting/lockout, password reset via emailed token, role-based module access.
+
+### Tech stack
+
+| Layer | Choice |
+|---|---|
+| Backend | Native PHP 8.3 (no framework) |
+| Database | MySQL (production) / SQLite (local dev, via a one-command mode switch) |
+| Frontend | Tailwind CSS, vanilla JS (no SPA framework) |
+| Image processing | PHP GD (resize, WebP conversion, thumbnails) |
+| QR codes | `phpqrcode` (LGPL) |
+| Testing | PHP CLI smoke tests + end-to-end HTTP flow tests (`scripts/*.php`), no PHPUnit — chosen to keep the stack dependency-free for shared hosting |
+
+### Quick start (local)
+
+```bash
+git clone https://github.com/mochimamh21/website-lapas-subang.git
+cd website-lapas-subang
+npm install && npm run build:css      # compile Tailwind CSS
+node scripts/mode.js local            # switch config to SQLite + localhost
+php database/seed-sqlite.php          # create & seed the local database
+php -S 127.0.0.1:8000                 # built-in PHP dev server
+```
+Then open `http://127.0.0.1:8000`. Default admin login: `admin` / `Admin#2025` (seeded, meant to be changed — this is sample data, not a real deployment's credentials).
+
+For production deployment (Hostinger shared hosting) and the full module-by-module documentation, see the Indonesian section below.
+
+---
+
 # Website Resmi Lapas Kelas IIA Subang
 
 Portal resmi Lembaga Pemasyarakatan Kelas IIA Subang — PHP native + MySQL, dirancang untuk shared hosting Hostinger.
